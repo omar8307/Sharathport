@@ -1,0 +1,1118 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharath Village — R Sharath Interactive Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e80d1d7e57616fc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#9F3C16',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BF542C',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#47663F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5EAB8',
+        'light-on-secondary-container': '#4B6B43',
+        'light-tertiary': '#006578',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#008097',
+        'light-on-tertiary-container': '#F9FDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF9F2',
+        'light-on-background': '#1D1C18',
+        'light-surface': '#FEF9F2',
+        'light-surface-dim': '#DED9D3',
+        'light-surface-bright': '#FEF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F3EC',
+        'light-surface-container': '#F2EDE6',
+        'light-surface-container-high': '#ECE7E1',
+        'light-surface-container-highest': '#E6E2DB',
+        'light-on-surface': '#1D1C18',
+        'light-surface-variant': '#FBDCD2',
+        'light-on-surface-variant': '#57423B',
+        'light-outline': '#8A726A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#32302C',
+        'light-inverse-on-surface': '#F5F0E9',
+        'light-inverse-primary': '#FFB59C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop {
+      background: rgba(29, 28, 24, 0.45);
+    }
+    #world-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div id="app-root" class="relative w-full min-h-screen overflow-hidden bg-light-surface">
+    <!-- 3D Village Viewport -->
+    <div id="canvas-host" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing" aria-label="Interactive 3D portfolio village"></div>
+
+    <!-- Top HUD Bar -->
+    <header class="pointer-events-none absolute top-0 left-0 right-0 z-20 flex flex-wrap items-start justify-between gap-gutter-md p-gutter-md md:p-gutter-lg">
+      <!-- Character Identity Card -->
+      <div class="pointer-events-auto flex items-center gap-gutter-sm rounded-md bg-light-surface-container-lowest/95 border border-light-outline-variant p-gutter-sm pr-gutter-md shadow-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj3fn9yXyrmMFKh0k-pOe43lAzbwMq_2UBP6Nz-HFeERFKhYuhNSd7l0kQ5k0eO75EUi5I8GDIwgwKnc3Q60ZeoC3U5GcYoUwvqbQQjg8ITrOpVowgndxmbLeovBvt9ru7vECFiK6LvKWuPvWEUNsqwOO4kThDKJ9TESncYRv9bHPJLENZbq6KKBgx9eLqSW1wSlAw_ZOx9lwh09UdcedbWE-RDo4ATAQ24lERH-qsBDaWto_S0X2qXg" alt="R Sharath character portrait" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="26b40d12cc7105a5===../../images/sharath_avatar.jpg">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">R Sharath</h1>
+            <span id="visited-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm" id="visited-count-text">0/5 Huts</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">B.Com BPM · UI/UX &amp; Graphic Design</p>
+        </div>
+      </div>
+
+      <!-- Camera Toggle & Minimap -->
+      <div class="pointer-events-auto flex items-center gap-gutter-sm">
+        <div class="hidden lg:flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant px-gutter-md py-gutter-sm shadow-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">keyboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">WASD Move · Drag Look · E Enter</span>
+        </div>
+
+        <button id="camera-toggle-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true" id="camera-toggle-icon">visibility</span>
+          <span data-design-text-token="label-lg" id="camera-toggle-label">Switch to FPP</span>
+        </button>
+
+        <!-- Compact Village Minimap -->
+        <div class="hidden sm:flex flex-col items-center justify-center w-20 h-20 rounded-md bg-light-surface-container-lowest/95 border border-light-outline-variant p-1.5 shadow-sm" aria-label="Village minimap">
+          <canvas id="minimap-canvas" width="68" height="68" class="w-full h-full rounded-sm"></canvas>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center-Top Welcome Toast (dismissible) -->
+    <div id="welcome-banner" class="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 z-10 flex justify-center px-gutter-md w-full max-w-xl">
+      <div class="pointer-events-auto flex items-center gap-gutter-md rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant px-gutter-md py-gutter-sm shadow-sm">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">explore</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+          Walk Sharath around the village or pick a hut below to explore his CV.
+        </p>
+        <button id="dismiss-welcome-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Dismiss welcome hint" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Proximity Enter Hut Prompt -->
+    <div id="proximity-prompt" hidden class="pointer-events-none absolute bottom-28 left-1/2 -translate-x-1/2 z-20">
+      <button id="enter-hut-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="pointer-events-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer shadow-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">door_open</span>
+        <span data-design-text-token="label-lg" id="enter-hut-label">Enter Profile Hut (E)</span>
+      </button>
+    </div>
+
+    <!-- Mobile / Pointer D-Pad (Bottom-Left) -->
+    <div class="pointer-events-auto absolute bottom-24 left-gutter-md md:left-gutter-lg z-20 grid grid-cols-3 gap-1 w-28 h-28 md:hidden" aria-label="Movement controls">
+      <div></div>
+      <button type="button" data-move="forward" aria-label="Move forward" class="rounded bg-light-surface-container-lowest/90 border border-light-outline-variant flex items-center justify-center text-light-on-surface active:bg-light-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+      </button>
+      <div></div>
+      <button type="button" data-move="left" aria-label="Turn left" class="rounded bg-light-surface-container-lowest/90 border border-light-outline-variant flex items-center justify-center text-light-on-surface active:bg-light-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </button>
+      <button type="button" data-move="backward" aria-label="Move backward" class="rounded bg-light-surface-container-lowest/90 border border-light-outline-variant flex items-center justify-center text-light-on-surface active:bg-light-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+      </button>
+      <button type="button" data-move="right" aria-label="Turn right" class="rounded bg-light-surface-container-lowest/90 border border-light-outline-variant flex items-center justify-center text-light-on-surface active:bg-light-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+
+    <!-- Bottom Hut Quick-Travel Dock -->
+    <nav aria-label="Village Huts" class="pointer-events-none absolute bottom-0 left-0 right-0 z-20 flex justify-center p-gutter-md">
+      <div id="hut-dock" class="pointer-events-auto flex items-center gap-gutter-sm overflow-x-auto max-w-full rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant p-1.5 shadow-sm">
+        <!-- Populated by JS for the 5 huts -->
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hut Interior Modal -->
+  <dialog id="hut-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="hut-modal-title" aria-describedby="hut-modal-subtitle hut-modal-body" class="rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-0 max-w-3xl w-[94vw] max-h-[88vh] shadow-xl overflow-hidden">
+    <div class="flex flex-col max-h-[88vh]">
+      <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-gutter-md">
+          <div id="hut-modal-icon-wrap" class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span id="hut-modal-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">cottage</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 id="hut-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Profile Hut</h2>
+            <p id="hut-modal-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hut 01 · About R Sharath</p>
+          </div>
+        </div>
+        <button id="hut-modal-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close hut panel" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="hut-modal-body" class="p-gutter-lg overflow-y-auto flex-1">
+        <!-- Dynamic Hut Content -->
+      </div>
+
+      <footer class="flex items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant shrink-0">
+        <button id="hut-modal-exit" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-high cursor-pointer">
+          <span data-design-text-token="label-lg">Back to Village</span>
+        </button>
+        <button id="hut-modal-next" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer">
+          <span data-design-text-token="label-lg" id="hut-modal-next-label">Visit Next Hut</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="26b40d12cc7105a5===../../images/sharath_avatar.jpg|||491cdcf924af4a40===../../images/project_lamborghini.jpg|||53f0c39670a88b5d===../../images/project_monster.jpg|||50a549886f0c91f5===../../images/project_travel_posters.jpg">
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CV DATA & HUT DEFINITIONS (from Sharath_Creative_CV.pdf)
+      // =========================================================================
+      const HUTS = [
+        {
+          id: 'profile',
+          number: '01',
+          name: 'Profile Hut',
+          subtitle: 'The Studio Cabin · About R Sharath',
+          icon: 'person',
+          roofColor: 0xC85A32, // Terracotta
+          wallColor: 0xFAF5EE,
+          pos: { x: -12, z: -10 },
+          doorAngle: Math.PI * 0.25,
+          renderBody: function () {
+            return `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
+                <div class="md:col-span-1 flex flex-col items-center gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md text-center">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj3fn9yXyrmMFKh0k-pOe43lAzbwMq_2UBP6Nz-HFeERFKhYuhNSd7l0kQ5k0eO75EUi5I8GDIwgwKnc3Q60ZeoC3U5GcYoUwvqbQQjg8ITrOpVowgndxmbLeovBvt9ru7vECFiK6LvKWuPvWEUNsqwOO4kThDKJ9TESncYRv9bHPJLENZbq6KKBgx9eLqSW1wSlAw_ZOx9lwh09UdcedbWE-RDo4ATAQ24lERH-qsBDaWto_S0X2qXg" alt="R Sharath portrait" class="w-28 h-28 rounded-full object-cover border-2 border-light-primary">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">R Sharath</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">B.Com BPM Student · UI/UX &amp; Graphic Design</p>
+                  <span class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Bengaluru, Karnataka</span>
+                  </span>
+                </div>
+                <div class="md:col-span-2 flex flex-col gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface mb-gutter-xs">Creative Profile</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                      Second-year B.Com student and self-taught creative designer exploring UI/UX, typography, visual layouts and digital branding. Experienced in developing independent design concepts using Canva and Figma. Seeking creative internships to build practical design experience.
+                    </p>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mb-1">CURRENT FOCUS</p>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Creative Design Internships</p>
+                    </div>
+                    <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mb-1">PORTFOLIO</p>
+                      <a href="https://www.behance.net/rsharath" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-title text-title-md text-light-primary hover:underline">
+                        <span>behance.net/rsharath</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        },
+        {
+          id: 'education',
+          number: '02',
+          name: 'Education Hut',
+          subtitle: 'The Scholar’s Lodge · Academic Milestones',
+          icon: 'school',
+          roofColor: 0x4B6B43, // Olive Grove
+          wallColor: 0xF8F3EC,
+          pos: { x: 12, z: -10 },
+          doorAngle: -Math.PI * 0.25,
+          renderBody: function () {
+            return `
+              <div class="flex flex-col gap-gutter-md">
+                <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <span class="inline-flex w-fit px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Pursuing · Second Year</span>
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Kristu Jayanti</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">B.Com – Business Process Management</p>
+                  </div>
+                  <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm text-left sm:text-right shrink-0">
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">LATEST SGPA</p>
+                    <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">8.06 / 10</p>
+                  </div>
+                </article>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                    <div>
+                      <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">CMR</h3>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pre-University (PUC)</p>
+                    </div>
+                    <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums">83.3%</p>
+                  </article>
+
+                  <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                    <div>
+                      <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Pristine Public School</h3>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Class 10</p>
+                    </div>
+                    <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">68%</p>
+                  </article>
+                </div>
+              </div>
+            `;
+          }
+        },
+        {
+          id: 'projects',
+          number: '03',
+          name: 'Projects Hut',
+          subtitle: 'The Concept Gallery · Selected Design Projects',
+          icon: 'palette',
+          roofColor: 0x162B52, // Deep Real Madrid Navy
+          wallColor: 0xFAF5EE,
+          pos: { x: 15, z: 6 },
+          doorAngle: -Math.PI * 0.65,
+          renderBody: function () {
+            return `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj6Kc_AEjfuc0NWbt4avQNy3z6A0x7Ej2Fx5ES2GYArengsyWmzwjOSuvTroph07yuRQFU-en4II9y4ozuocuRgqHmfWsKtYXt4lnbPge742iuvCPt8Hh3SOu9GrVek27uUWOr8GpwlOPTPvAEpno0MKymv-MPfel6E9KvrN29iaXwiwo8DJSKLmFl0QXEBW8Z3JeL8DSv5qES46kfGT1uPB9-vru2g8kFE1D8cF2qsn69y9HHRVf43IhmliE" alt="Lamborghini Website Concept" class="w-full h-36 object-cover rounded">
+                  <header class="flex flex-col gap-0.5">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Lamborghini Website Concept</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Automotive UI</p>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+                    Automotive UI concept featuring model showcases and performance specifications.
+                  </p>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrABM2bSn1jjgpN8YvywNKdE2CbHW5uKmouNENId19Z7Hu1vVeRbvQnGD7jSRdiyqYHBvvyXhPQEGI5mzgKT08oO4Z-uFU-l58QCEliQVwqxhaSJVQifUSpvinXeRV2sMmQuDdHdjtnXxqEf_NKzXjmEe8wtVdk1ZLLuDQTAu1asfu-RJ-LvXKj_alLSJt0FFfqc3wc2f2pnBW4aIDRvBhfUKNpvz3X8DNJ9YR8ZCkjEU9JB3VrN2YoKsho" alt="Monster Energy UI/UX Concept" class="w-full h-36 object-cover rounded">
+                  <header class="flex flex-col gap-0.5">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Monster Energy UI/UX Concept</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Brand Digital Experience</p>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+                    Independent brand-inspired digital interface design.
+                  </p>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBarARgYY6rcubSvFgv_WEGPADXnf32a9HJPVmH1xVj4ZoM-r-lGK5mBllBX7-sP7Oi3i5KjnECSW921i2yF8liwXEtfh6CDlpiQKKdbW6nUpvhlSYumTo8u0EUsxsv__rLvCPZYDz1Vz2yBPMgz5_JZ0v5TzwYG72vjzxiY53kmP8aXCyC7aGlnULjfIrt9kMDiLuWMuAyp_ctZBisIaHuc5ue33qJ5PXXag61dbisOPt57QK_MZa1O11hfCkU8HY" alt="Travel Poster Series" class="w-full h-36 object-cover rounded">
+                  <header class="flex flex-col gap-0.5">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Travel Poster Series</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Editorial &amp; Print</p>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+                    Designed destination posters exploring composition, typography and visual storytelling.
+                  </p>
+                </article>
+              </div>
+            `;
+          }
+        },
+        {
+          id: 'skills',
+          number: '04',
+          name: 'Skills Hut',
+          subtitle: 'The Craft Workshop · Tools, Craft & Certifications',
+          icon: 'build',
+          roofColor: 0xD9822B, // Warm Ochre
+          wallColor: 0xF8F3EC,
+          pos: { x: 0, z: 16 },
+          doorAngle: Math.PI,
+          renderBody: function () {
+            const tools = ['Figma', 'Canva', 'Adobe Photoshop', 'Microsoft Excel'];
+            const craft = [
+              'UI/UX design concepts',
+              'Visual hierarchy',
+              'Typography',
+              'Colour palettes',
+              'Poster design',
+              'Website layouts',
+              'AI-assisted creative workflows'
+            ];
+            const certs = ['Microsoft Excel', 'Canva', 'Figma', 'Adobe Photoshop'];
+
+            const pill = (label, cls) => `<span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-lg ${cls}">${label}</span>`;
+
+            return `
+              <div class="flex flex-col gap-gutter-lg">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface mb-gutter-sm">Design &amp; Productivity Tools</h3>
+                  <div class="flex flex-wrap gap-gutter-sm">
+                    ${tools.map(t => pill(t, 'bg-light-primary text-light-on-primary')).join('')}
+                  </div>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface mb-gutter-sm">Core Design Capabilities</h3>
+                  <div class="flex flex-wrap gap-gutter-sm">
+                    ${craft.map(c => pill(c, 'bg-light-surface-container-low text-light-on-surface border border-light-outline-variant')).join('')}
+                  </div>
+                </div>
+                <div class="rounded-md bg-light-secondary-container/40 border border-light-outline-variant p-gutter-md">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface mb-gutter-sm">Certifications</h3>
+                  <div class="flex flex-wrap gap-gutter-sm">
+                    ${certs.map(c => `<span class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg"><span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span><span>${c}</span></span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        },
+        {
+          id: 'contact',
+          number: '05',
+          name: 'Contact Outpost',
+          subtitle: 'The Signal Post · Reach Out & Connect',
+          icon: 'mail',
+          roofColor: 0x006578, // Coastal Teal
+          wallColor: 0xFAF5EE,
+          pos: { x: -15, z: 6 },
+          doorAngle: Math.PI * 0.65,
+          renderBody: function () {
+            return `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">EMAIL</span>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">rsharath842@gmail.com</p>
+                  <button type="button" id="copy-email-btn" class="mt-gutter-sm inline-flex w-fit items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span id="copy-email-text">Copy Email</span>
+                  </button>
+                </div>
+
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PHONE</span>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">+91 9739328415</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bengaluru, Karnataka</p>
+                </div>
+
+                <div class="sm:col-span-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Behance Portfolio</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">View full UI/UX concepts, typography &amp; poster series</p>
+                  </div>
+                  <a href="https://www.behance.net/rsharath" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+                    <span>Visit Behance</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            `;
+          }
+        }
+      ];
+
+      // =========================================================================
+      // 2. STATE & UI REFERENCES
+      // =========================================================================
+      const visitedHuts = new Set();
+      let cameraMode = 'TPP'; // 'TPP' (Third-Person) or 'FPP' (First-Person)
+      let activeHut = null;
+      let nearbyHut = null;
+      let autoWalkTarget = null;
+
+      const canvasHost = document.getElementById('canvas-host');
+      const minimapCanvas = document.getElementById('minimap-canvas');
+      const minimapCtx = minimapCanvas.getContext('2d');
+      const visitedCountText = document.getElementById('visited-count-text');
+      const cameraToggleBtn = document.getElementById('camera-toggle-btn');
+      const cameraToggleLabel = document.getElementById('camera-toggle-label');
+      const cameraToggleIcon = document.getElementById('camera-toggle-icon');
+      const proximityPrompt = document.getElementById('proximity-prompt');
+      const enterHutBtn = document.getElementById('enter-hut-btn');
+      const enterHutLabel = document.getElementById('enter-hut-label');
+      const hutDock = document.getElementById('hut-dock');
+      const hutModal = document.getElementById('hut-modal');
+      const hutModalTitle = document.getElementById('hut-modal-title');
+      const hutModalSubtitle = document.getElementById('hut-modal-subtitle');
+      const hutModalBody = document.getElementById('hut-modal-body');
+      const hutModalIcon = document.getElementById('hut-modal-icon');
+      const hutModalNextLabel = document.getElementById('hut-modal-next-label');
+      const welcomeBanner = document.getElementById('welcome-banner');
+
+      document.getElementById('dismiss-welcome-btn').addEventListener('click', () => {
+        welcomeBanner.hidden = true;
+      });
+
+      // Build Bottom Hut Dock
+      function renderHutDock() {
+        hutDock.innerHTML = HUTS.map((hut) => {
+          const isVisited = visitedHuts.has(hut.id);
+          return `
+            <button
+              type="button"
+              data-hut-id="${hut.id}"
+              class="hut-dock-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change cursor-pointer ${
+                isVisited
+                  ? 'bg-light-secondary-container text-light-on-secondary-container'
+                  : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant'
+              }"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">${isVisited ? 'check_circle' : hut.icon}</span>
+              <span>${hut.number} ${hut.name.replace(' Hut', '').replace(' Outpost', '')}</span>
+            </button>
+          `;
+        }).join('');
+
+        hutDock.querySelectorAll('.hut-dock-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const hut = HUTS.find((h) => h.id === btn.dataset.hutId);
+            if (!hut) return;
+            // Walk Sharath toward the hut's front doorway, then open it
+            const doorX = hut.pos.x + Math.sin(hut.doorAngle) * 4.4;
+            const doorZ = hut.pos.z + Math.cos(hut.doorAngle) * 4.4;
+            autoWalkTarget = { x: doorX, z: doorZ, hut };
+          });
+        });
+      }
+      renderHutDock();
+
+      function openHutModal(hut) {
+        activeHut = hut;
+        visitedHuts.add(hut.id);
+        visitedCountText.textContent = `${visitedHuts.size}/${HUTS.length} Huts`;
+        renderHutDock();
+
+        hutModalTitle.textContent = hut.name;
+        hutModalSubtitle.textContent = hut.subtitle;
+        hutModalIcon.textContent = hut.icon;
+        hutModalBody.innerHTML = hut.renderBody();
+
+        const nextIndex = (HUTS.findIndex((h) => h.id === hut.id) + 1) % HUTS.length;
+        hutModalNextLabel.textContent = `Visit ${HUTS[nextIndex].name}`;
+
+        // Bind Copy Email if inside Contact Outpost
+        const copyBtn = document.getElementById('copy-email-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText('rsharath842@gmail.com').catch(() => {});
+            }
+            const lbl = document.getElementById('copy-email-text');
+            if (lbl) lbl.textContent = 'Copied!';
+          });
+        }
+
+        if (typeof hutModal.showModal === 'function') {
+          if (!hutModal.open) hutModal.showModal();
+        } else {
+          hutModal.setAttribute('open', 'true');
+        }
+      }
+
+      function closeHutModal() {
+        activeHut = null;
+        if (typeof hutModal.close === 'function' && hutModal.open) {
+          hutModal.close();
+        } else {
+          hutModal.removeAttribute('open');
+        }
+      }
+
+      document.getElementById('hut-modal-close').addEventListener('click', closeHutModal);
+      document.getElementById('hut-modal-exit').addEventListener('click', closeHutModal);
+      document.getElementById('hut-modal-next').addEventListener('click', () => {
+        if (!activeHut) return;
+        const idx = HUTS.findIndex((h) => h.id === activeHut.id);
+        const nextHut = HUTS[(idx + 1) % HUTS.length];
+        closeHutModal();
+        const doorX = nextHut.pos.x + Math.sin(nextHut.doorAngle) * 4.4;
+        const doorZ = nextHut.pos.z + Math.cos(nextHut.doorAngle) * 4.4;
+        autoWalkTarget = { x: doorX, z: doorZ, hut: nextHut };
+      });
+
+      enterHutBtn.addEventListener('click', () => {
+        if (nearbyHut) openHutModal(nearbyHut);
+      });
+
+      function toggleCameraMode() {
+        cameraMode = cameraMode === 'TPP' ? 'FPP' : 'TPP';
+        if (cameraMode === 'FPP') {
+          cameraToggleLabel.textContent = 'Switch to TPP';
+          cameraToggleIcon.textContent = 'person';
+          if (playerGroup) playerGroup.visible = false;
+        } else {
+          cameraToggleLabel.textContent = 'Switch to FPP';
+          cameraToggleIcon.textContent = 'visibility';
+          if (playerGroup) playerGroup.visible = true;
+        }
+      }
+      cameraToggleBtn.addEventListener('click', toggleCameraMode);
+
+      // =========================================================================
+      // 3. THREE.JS 3D VILLAGE & CHARACTER (Sharath in Real Madrid Jersey)
+      // =========================================================================
+      let scene, camera, renderer;
+      let playerGroup, leftLeg, rightLeg, leftArm, rightArm;
+      const playerPos = { x: 0, z: 2, yaw: Math.PI }; // Facing North toward huts
+      const keys = {};
+      let walkCycle = 0;
+      let isDragging = false;
+      let lastPointerX = 0;
+
+      function initThreeWorld() {
+        if (typeof THREE === 'undefined') {
+          canvasHost.innerHTML = '<div class="flex items-center justify-center w-full h-full bg-light-surface-container text-light-on-surface p-gutter-lg"><p class="font-body text-body-md">3D engine loading... Use the hut buttons below to explore R Sharath’s CV.</p></div>';
+          return;
+        }
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xF6EFE4);
+        scene.fog = new THREE.Fog(0xF6EFE4, 28, 72);
+
+        const width = canvasHost.clientWidth || window.innerWidth;
+        const height = canvasHost.clientHeight || window.innerHeight;
+        camera = new THREE.PerspectiveCamera(58, width / height, 0.1, 140);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.domElement.id = 'world-canvas';
+        canvasHost.appendChild(renderer.domElement);
+
+        // Warm Sunlit Lighting
+        const hemiLight = new THREE.HemisphereLight(0xFFF9EE, 0xC8B79E, 0.85);
+        scene.add(hemiLight);
+
+        const sunLight = new THREE.DirectionalLight(0xFFF3DC, 0.95);
+        sunLight.position.set(18, 28, 16);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.width = 1024;
+        sunLight.shadow.mapSize.height = 1024;
+        sunLight.shadow.camera.near = 2;
+        sunLight.shadow.camera.far = 70;
+        const d = 28;
+        sunLight.shadow.camera.left = -d;
+        sunLight.shadow.camera.right = d;
+        sunLight.shadow.camera.top = d;
+        sunLight.shadow.camera.bottom = -d;
+        scene.add(sunLight);
+
+        // Ground Meadow
+        const groundGeo = new THREE.CircleGeometry(55, 48);
+        const groundMat = new THREE.MeshLambertMaterial({ color: 0x99B57D });
+        const ground = new THREE.Mesh(groundGeo, groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // Central Stone Plaza
+        const plazaGeo = new THREE.CylinderGeometry(5.2, 5.4, 0.12, 24);
+        const plazaMat = new THREE.MeshLambertMaterial({ color: 0xE6D8C3 });
+        const plaza = new THREE.Mesh(plazaGeo, plazaMat);
+        plaza.position.y = 0.04;
+        plaza.receiveShadow = true;
+        scene.add(plaza);
+
+        // Build Dirt/Stone Paths from Plaza to Each Hut
+        const pathMat = new THREE.MeshLambertMaterial({ color: 0xDECBAE });
+        HUTS.forEach((hut) => {
+          const dist = Math.hypot(hut.pos.x, hut.pos.z);
+          const angle = Math.atan2(hut.pos.x, hut.pos.z);
+          const pathGeo = new THREE.BoxGeometry(2.0, 0.06, dist - 2.5);
+          const pathMesh = new THREE.Mesh(pathGeo, pathMat);
+          pathMesh.position.set(hut.pos.x * 0.5, 0.03, hut.pos.z * 0.5);
+          pathMesh.rotation.y = angle;
+          pathMesh.receiveShadow = true;
+          scene.add(pathMesh);
+        });
+
+        // Build 5 Huts
+        HUTS.forEach((hut) => buildHutMesh(hut));
+
+        // Add Stylized Olive/Village Trees around perimeter
+        const treeCoords = [
+          [-20, -16], [-6, -20], [6, -20], [20, -14],
+          [22, 0], [18, 16], [-10, 20], [-22, 12], [-22, -4]
+        ];
+        treeCoords.forEach(([tx, tz]) => buildTreeMesh(tx, tz));
+
+        // Build Sharath's 3D Character (from image-ef36cc.png)
+        buildSharathCharacter();
+
+        // Pointer & Keyboard Listeners
+        window.addEventListener('resize', onResize);
+        window.addEventListener('keydown', (e) => {
+          keys[e.code] = true;
+          if (e.code === 'KeyV') toggleCameraMode();
+          if (e.code === 'KeyE' && nearbyHut && !activeHut) openHutModal(nearbyHut);
+          if (e.code === 'Escape' && activeHut) closeHutModal();
+        });
+        window.addEventListener('keyup', (e) => {
+          keys[e.code] = false;
+        });
+
+        canvasHost.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          lastPointerX = e.clientX;
+        });
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - lastPointerX;
+          lastPointerX = e.clientX;
+          playerPos.yaw -= dx * 0.006;
+        });
+
+        // Mobile D-pad
+        document.querySelectorAll('[data-move]').forEach((btn) => {
+          const dir = btn.dataset.move;
+          const map = { forward: 'KeyW', backward: 'KeyS', left: 'KeyA', right: 'KeyD' };
+          btn.addEventListener('pointerdown', () => { keys[map[dir]] = true; });
+          btn.addEventListener('pointerup', () => { keys[map[dir]] = false; });
+          btn.addEventListener('pointerleave', () => { keys[map[dir]] = false; });
+        });
+
+        animate();
+      }
+
+      function buildHutMesh(hut) {
+        const group = new THREE.Group();
+        group.position.set(hut.pos.x, 0, hut.pos.z);
+        group.rotation.y = hut.doorAngle;
+
+        // Stone Foundation
+        const base = new THREE.Mesh(
+          new THREE.CylinderGeometry(3.2, 3.4, 0.35, 8),
+          new THREE.MeshLambertMaterial({ color: 0xB5A592 })
+        );
+        base.position.y = 0.17;
+        base.receiveShadow = true;
+        base.castShadow = true;
+        group.add(base);
+
+        // Warm Cream Walls
+        const wall = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.6, 2.75, 2.6, 8),
+          new THREE.MeshLambertMaterial({ color: hut.wallColor })
+        );
+        wall.position.y = 1.65;
+        wall.castShadow = true;
+        wall.receiveShadow = true;
+        group.add(wall);
+
+        // Conical Thatched/Terracotta Roof
+        const roof = new THREE.Mesh(
+          new THREE.ConeGeometry(3.45, 2.2, 8),
+          new THREE.MeshLambertMaterial({ color: hut.roofColor })
+        );
+        roof.position.y = 4.0;
+        roof.castShadow = true;
+        group.add(roof);
+
+        // Wooden Door Frame (facing local +Z)
+        const door = new THREE.Mesh(
+          new THREE.BoxGeometry(1.15, 1.85, 0.25),
+          new THREE.MeshLambertMaterial({ color: 0x4E3422 })
+        );
+        door.position.set(0, 1.25, 2.58);
+        group.add(door);
+
+        // Glowing Doorstep Ring
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.95, 1.25, 24),
+          new THREE.MeshBasicMaterial({ color: hut.roofColor, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(0, 0.08, 4.1);
+        group.add(ring);
+
+        // Floating Hut Sign Sprite
+        const signCanvas = document.createElement('canvas');
+        signCanvas.width = 384;
+        signCanvas.height = 96;
+        const sctx = signCanvas.getContext('2d');
+        sctx.fillStyle = '#FEF9F2';
+        sctx.strokeStyle = '#9F3C16';
+        sctx.lineWidth = 5;
+        sctx.beginPath();
+        sctx.roundRect(8, 8, 368, 80, 20);
+        sctx.fill();
+        sctx.stroke();
+        sctx.fillStyle = '#1D1C18';
+        sctx.font = 'bold 30px sans-serif';
+        sctx.textAlign = 'center';
+        sctx.textBaseline = 'middle';
+        sctx.fillText(`${hut.number} · ${hut.name}`, 192, 48);
+
+        const tex = new THREE.CanvasTexture(signCanvas);
+        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex }));
+        sprite.position.set(0, 4.95, 0);
+        sprite.scale.set(4.2, 1.05, 1);
+        group.add(sprite);
+
+        scene.add(group);
+      }
+
+      function buildTreeMesh(x, z) {
+        const tree = new THREE.Group();
+        tree.position.set(x, 0, z);
+
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.22, 0.34, 2.2, 7),
+          new THREE.MeshLambertMaterial({ color: 0x6E4E37 })
+        );
+        trunk.position.y = 1.1;
+        trunk.castShadow = true;
+        tree.add(trunk);
+
+        const foliage = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(1.45, 0),
+          new THREE.MeshLambertMaterial({ color: 0x567B48 })
+        );
+        foliage.position.y = 2.9;
+        foliage.castShadow = true;
+        tree.add(foliage);
+
+        scene.add(tree);
+      }
+
+      function buildSharathCharacter() {
+        // Modeled after uploads/image-ef36cc.png:
+        // Curly black hair, neat mustache, dark navy Real Madrid long-sleeve jersey with white shoulder stripes,
+        // light grey relaxed pants, dark sneakers.
+        playerGroup = new THREE.Group();
+
+        const skinMat = new THREE.MeshLambertMaterial({ color: 0x9C6B4B });
+        const hairMat = new THREE.MeshLambertMaterial({ color: 0x161618 });
+        const jerseyMat = new THREE.MeshLambertMaterial({ color: 0x162442 }); // Dark navy Real Madrid jersey
+        const stripeMat = new THREE.MeshLambertMaterial({ color: 0xF5F7FA }); // White Adidas stripes
+        const pantsMat = new THREE.MeshLambertMaterial({ color: 0x92979E }); // Light grey relaxed pants
+        const shoeMat = new THREE.MeshLambertMaterial({ color: 0x1E2024 });
+
+        // Legs (Grey pants + dark sneakers)
+        leftLeg = new THREE.Group();
+        leftLeg.position.set(-0.16, 0.85, 0);
+        const lPant = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.78, 0.26), pantsMat);
+        lPant.position.y = -0.39;
+        lPant.castShadow = true;
+        const lShoe = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.14, 0.34), shoeMat);
+        lShoe.position.set(0, -0.78, 0.04);
+        leftLeg.add(lPant, lShoe);
+        playerGroup.add(leftLeg);
+
+        rightLeg = new THREE.Group();
+        rightLeg.position.set(0.16, 0.85, 0);
+        const rPant = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.78, 0.26), pantsMat);
+        rPant.position.y = -0.39;
+        rPant.castShadow = true;
+        const rShoe = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.14, 0.34), shoeMat);
+        rShoe.position.set(0, -0.78, 0.04);
+        rightLeg.add(rPant, rShoe);
+        playerGroup.add(rightLeg);
+
+        // Torso (Dark Navy Long-Sleeve Jersey)
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.76, 0.32), jerseyMat);
+        torso.position.y = 1.24;
+        torso.castShadow = true;
+        playerGroup.add(torso);
+
+        // White Crest & Sponsor Accent on chest
+        const crest = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.11, 0.02), stripeMat);
+        crest.position.set(0.14, 1.42, 0.17);
+        const sponsorBar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.08, 0.02), stripeMat);
+        sponsorBar.position.set(0, 1.24, 0.17);
+        playerGroup.add(crest, sponsorBar);
+
+        // Arms (Long-sleeve navy with white shoulder stripes)
+        leftArm = new THREE.Group();
+        leftArm.position.set(-0.39, 1.54, 0);
+        const lSleeve = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.62, 0.2), jerseyMat);
+        lSleeve.position.y = -0.28;
+        lSleeve.castShadow = true;
+        const lStripe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.38, 0.21), stripeMat);
+        lStripe.position.y = -0.16;
+        const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.15), skinMat);
+        lHand.position.y = -0.64;
+        leftArm.add(lSleeve, lStripe, lHand);
+        playerGroup.add(leftArm);
+
+        rightArm = new THREE.Group();
+        rightArm.position.set(0.39, 1.54, 0);
+        const rSleeve = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.62, 0.2), jerseyMat);
+        rSleeve.position.y = -0.28;
+        rSleeve.castShadow = true;
+        const rStripe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.38, 0.21), stripeMat);
+        rStripe.position.y = -0.16;
+        const rHand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.15), skinMat);
+        rHand.position.y = -0.64;
+        rightArm.add(rSleeve, rStripe, rHand);
+        playerGroup.add(rightArm);
+
+        // Head + Mustache + Curly Black Hair
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.42, 0.4), skinMat);
+        head.position.y = 1.86;
+        head.castShadow = true;
+        playerGroup.add(head);
+
+        const mustache = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.045, 0.04), hairMat);
+        mustache.position.set(0, 1.77, 0.21);
+        playerGroup.add(mustache);
+
+        const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.03), hairMat);
+        eyeL.position.set(-0.09, 1.88, 0.2);
+        const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.03), hairMat);
+        eyeR.position.set(0.09, 1.88, 0.2);
+        playerGroup.add(eyeL, eyeR);
+
+        // Curly hair puffs
+        const curlOffsets = [
+          [0, 2.12, 0, 0.24], [-0.15, 2.09, 0.05, 0.17], [0.15, 2.09, 0.05, 0.17],
+          [-0.14, 2.07, -0.12, 0.17], [0.14, 2.07, -0.12, 0.17], [0, 2.08, -0.16, 0.19],
+          [0, 2.13, 0.12, 0.16]
+        ];
+        curlOffsets.forEach(([cx, cy, cz, cr]) => {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(cr, 8, 8), hairMat);
+          puff.position.set(cx, cy, cz);
+          puff.castShadow = true;
+          playerGroup.add(puff);
+        });
+
+        playerGroup.position.set(playerPos.x, 0, playerPos.z);
+        scene.add(playerGroup);
+      }
+
+      function onResize() {
+        if (!renderer || !camera) return;
+        const w = canvasHost.clientWidth || window.innerWidth;
+        const h = canvasHost.clientHeight || window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+
+      function drawMinimap() {
+        const w = minimapCanvas.width;
+        const h = minimapCanvas.height;
+        minimapCtx.clearRect(0, 0, w, h);
+
+        minimapCtx.fillStyle = '#F2EDE6';
+        minimapCtx.fillRect(0, 0, w, h);
+
+        const scale = 1.45;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        // Draw Huts
+        HUTS.forEach((hut) => {
+          const hx = cx + hut.pos.x * scale;
+          const hy = cy + hut.pos.z * scale;
+          minimapCtx.fillStyle = visitedHuts.has(hut.id) ? '#47663F' : '#9F3C16';
+          minimapCtx.beginPath();
+          minimapCtx.arc(hx, hy, 4, 0, Math.PI * 2);
+          minimapCtx.fill();
+        });
+
+        // Draw Sharath
+        const px = cx + playerPos.x * scale;
+        const py = cy + playerPos.z * scale;
+        minimapCtx.fillStyle = '#162B52';
+        minimapCtx.beginPath();
+        minimapCtx.arc(px, py, 3.5, 0, Math.PI * 2);
+        minimapCtx.fill();
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        let moving = false;
+        const moveSpeed = 0.11;
+        const turnSpeed = 0.045;
+
+        if (!activeHut) {
+          if (keys['KeyA'] || keys['ArrowLeft']) playerPos.yaw += turnSpeed;
+          if (keys['KeyD'] || keys['ArrowRight']) playerPos.yaw -= turnSpeed;
+
+          let forward = 0;
+          if (keys['KeyW'] || keys['ArrowUp']) forward += 1;
+          if (keys['KeyS'] || keys['ArrowDown']) forward -= 1;
+
+          if (forward !== 0) {
+            autoWalkTarget = null;
+            playerPos.x += Math.sin(playerPos.yaw) * moveSpeed * forward;
+            playerPos.z += Math.cos(playerPos.yaw) * moveSpeed * forward;
+            moving = true;
+          } else if (autoWalkTarget) {
+            const dx = autoWalkTarget.x - playerPos.x;
+            const dz = autoWalkTarget.z - playerPos.z;
+            const dist = Math.hypot(dx, dz);
+            if (dist < 0.45) {
+              const targetHut = autoWalkTarget.hut;
+              autoWalkTarget = null;
+              openHutModal(targetHut);
+            } else {
+              playerPos.yaw = Math.atan2(dx, dz);
+              playerPos.x += (dx / dist) * (moveSpeed * 1.35);
+              playerPos.z += (dz / dist) * (moveSpeed * 1.35);
+              moving = true;
+            }
+          }
+
+          // Clamp to village bounds
+          const r = Math.hypot(playerPos.x, playerPos.z);
+          if (r > 24) {
+            playerPos.x = (playerPos.x / r) * 24;
+            playerPos.z = (playerPos.z / r) * 24;
+          }
+        }
+
+        // Update Character Mesh & Walk Animation
+        if (playerGroup) {
+          playerGroup.position.set(playerPos.x, 0, playerPos.z);
+          playerGroup.rotation.y = playerPos.yaw;
+
+          if (moving) {
+            walkCycle += 0.18;
+            const swing = Math.sin(walkCycle) * 0.55;
+            leftLeg.rotation.x = swing;
+            rightLeg.rotation.x = -swing;
+            leftArm.rotation.x = -swing * 0.8;
+            rightArm.rotation.x = swing * 0.8;
+          } else {
+            leftLeg.rotation.x *= 0.85;
+            rightLeg.rotation.x *= 0.85;
+            leftArm.rotation.x *= 0.85;
+            rightArm.rotation.x *= 0.85;
+          }
+        }
+
+        // Update Camera (TPP vs FPP)
+        if (cameraMode === 'FPP') {
+          const headBob = moving ? Math.sin(walkCycle * 2) * 0.04 : 0;
+          camera.position.set(playerPos.x, 1.85 + headBob, playerPos.z);
+          camera.lookAt(
+            playerPos.x + Math.sin(playerPos.yaw) * 10,
+            1.75 + headBob,
+            playerPos.z + Math.cos(playerPos.yaw) * 10
+          );
+        } else {
+          const camDist = 6.6;
+          const camX = playerPos.x - Math.sin(playerPos.yaw) * camDist;
+          const camZ = playerPos.z - Math.cos(playerPos.yaw) * camDist;
+          camera.position.lerp(new THREE.Vector3(camX, 3.4, camZ), 0.15);
+          camera.lookAt(playerPos.x, 1.45, playerPos.z);
+        }
+
+        // Check Proximity to Huts
+        let closest = null;
+        let closestDist = 999;
+        HUTS.forEach((hut) => {
+          const d = Math.hypot(playerPos.x - hut.pos.x, playerPos.z - hut.pos.z);
+          if (d < 5.6 && d < closestDist) {
+            closest = hut;
+            closestDist = d;
+          }
+        });
+
+        nearbyHut = closest;
+        if (nearbyHut && !activeHut) {
+          proximityPrompt.hidden = false;
+          enterHutLabel.textContent = `Enter ${nearbyHut.name} (E)`;
+        } else {
+          proximityPrompt.hidden = true;
+        }
+
+        drawMinimap();
+        renderer.render(scene, camera);
+      }
+
+      initThreeWorld();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Sharath Village — R Sharath Interactive Portfolio",
+  "description": "An interactive 3D village portfolio for R Sharath (B.Com BPM student & UI/UX and Graphic Designer) featuring five explorable CV huts, first-person and third-person cameras, and a live minimap.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
